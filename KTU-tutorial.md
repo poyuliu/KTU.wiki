@@ -1,5 +1,4 @@
-# KTU
-KTU: K-mer-based taxonomic clustering algorithm improves biological relevance in microbiome associated study
+# KTU: K-mer-based taxonomic clustering algorithm improves biological relevance in microbiome associated study
 
 The 16S rDNA amplicon sequencing is widely implemented for microbiome associated studies. Microbiota feature picking algorithms for taxonomic identification and quantification are greatly renewing in recent years. The amplicon sequence variant (ASV) denoising algorithm of unbiased sequence picking replaces the OTU clustering methods. The ASV features can detect and distinguish the biological variations under the species OTU level (≧97% similarity). However, the quantification of single ASV among sequencing samples are sparse and less prevalent in the same biological groups. Here, we introduce a k-mer based, sequence alignment-free algorithm – “KTU” (K-mer Taxonomic Unit) for re-clustering ASVs into taxonomic units with more biological relevance.
 
@@ -9,13 +8,17 @@ We tested KTU algorithm with an open-access dataset from NCBI SRA. The SRA datas
 
 The 16S amplicon denoising method unbiased picks high-quality sequence variants but generates a sparse feature table for subsequent multivariate statistical analysis. We introduce a k-mer based re-clustering method for improving the environmental and biological relevancies of ASV based microbiome associated study effectively.
 
+##  **More updated information**
+This package has been published in _Methods in Ecology and Evolution_. The updated tutorial (with format description) and example files are available, please find them from the following links:
+https://besjournals.onlinelibrary.wiley.com/doi/abs/10.1111/2041-210X.13758  
+https://besjournals.onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2F2041-210X.13758&file=mee313758-sup-0001-Supinfo.pdf  
 
-**Latest updates:** 2021/10/20  
-What's new in Version 1.0.2:  
-1. correct the algorithm core of kmer-frequency calculation  
-2. add kmer clustering options: kmer frequency (default) or kmer present scores  
-What's new in Version 1.0.3:  
-1. improve kmer-frequency calculation speed (using parallel)  
+**How to cite the KTU algorithm and paper:**  
+Liu, P.-Y., Yang, S.-H., & Yang, S.-Y. (2022). KTU: K-mer Taxonomic Units improve the biological relevance of amplicon sequence variant microbiota data. _Methods in Ecology and Evolution_, 13, 560– 568. https://doi.org/10.1111/2041-210X.13758
+
+**Example dataset in the paper: microbiome of sourdough starters**  
+This repository includes a feature table (tab-delimited text file, ASV hash ID in the first column) and representative sequences (fasta format): https://github.com/poyuliu/KTU-validation/tree/main/sourdough
+_Note that the feature table should include the first column with ASV IDs._
 
 ### Required packages:
 `Biostrings` for parsing DNA sequence (fasta format) files  
@@ -75,7 +78,7 @@ Parameters:
 ```
 kluster <- klustering(repseq = "dna-sequences.fasta",
                           feature.table = data,
-                          write.fasta = TRUE,step = c(5,10),cores = 10)
+                          write.fasta = TRUE,cores = 10)
 ```  
 Save results  
 ```
@@ -109,14 +112,14 @@ Evaluate sequence similarity within KTUs,
 ktu_eval <- KTUsim.eval(klusterRDS = "kluster.RDS", ASVfasta = "dna-sequences.fasta")
 ```
 and visualize by histogram:  
-1. how many ASVs are clustered in to a KTU  
+1. how many ASVs are clustered into a KTU  
 ```
 histNdistri(histdata = ktu_eval$eachmean$n.feature,las=1,breaks=30,
             coll = colset.d.5[1],
             xlab.text = "# of ASVs / KTU",
             legend.posit = "topright",legend.text = paste0(round(mean(ktu_eval$eachmean$n.feature),2)," ASVs/KTU on average"))
 ```
-2. mean ASV similarity withing a KTU  
+2. mean ASV similarity within a KTU  
 ```
 histNdistri(histdata = ktu_eval$eachmean$similarity.pct,las=1,breaks=30,
             coll = colset.d.5[2],
